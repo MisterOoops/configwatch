@@ -1,0 +1,18 @@
+{
+  "configs": [
+    "/etc/nginx/nginx.conf",
+    "/etc/ssh/sshd_config"
+  ],
+  "snapshot_dir": "/opt/watcher/snapshots",
+  "hash_file": "/opt/watcher/hashes/hashes.json",
+  "log_file": "/opt/watcher/logs/configwatch.log",
+  "log_level": "INFO",
+  "email": {
+    "server": "smtp.company.com",
+    "port": 587,
+    "login": "alerts@company.com",
+    "password": "secret",
+    "from": "alerts@company.com",
+    "to": ["devops@company.com"]
+  }
+}

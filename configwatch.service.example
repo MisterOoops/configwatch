@@ -1,0 +1,14 @@
+[Unit]
+Description=Monitors config file changes and sends alerts
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/watcher/main.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+Type=simple
+User=root
+
+[Install]
+WantedBy=multi-user.target
