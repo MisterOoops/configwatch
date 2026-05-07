@@ -1,6 +1,7 @@
 from components.config_diff import compute_diff
 from components.logger import logger
 from components.notifier import send_email
+from components.webhooks import send_webhook
 import hashlib
 import json
 from pathlib import Path
@@ -65,5 +66,9 @@ def watch(config):
                     logger.info(f"File {filepath} has changed.")
                     save_hash(old_hashes, config["hash_file"])
                     configs_diff = compute_diff(filepath, str(config["snapshot_dir"]))
-                    print(f"Sending email for {filepath}")
-                    send_email(path, "".join(configs_diff), config)
+                    logger.info(f"Sending email for {filepath}")
+                    if config["email"]["enabled"]:
+                        send_email(filepath, "".join(configs_diff), config)
+                    if config["webhooks"]["enabled"]:
+                        send_webhook("".join(configs_diff), config)
+

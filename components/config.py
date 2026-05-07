@@ -3,7 +3,7 @@ import json
 
 def load_config(config_file):
     if config_file.is_file():
-        config_required_fields = ["configs", "snapshot_dir", "hash_file", "log_level", "log_file"]     
+        config_required_fields = ["configs", "snapshot_dir", "hash_file", "log_level", "log_file", "webhooks"]     
         try:
             with open(config_file, "r", encoding="utf-8") as file:  
                 data = json.load(file)
