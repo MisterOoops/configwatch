@@ -13,8 +13,6 @@ def send_email(file_path, diff, config):
     approve_url = f"https://{config['http_server']['ip_addr']}:{config['http_server']['port']}/approve?filepath={file_path}"
     rollback_url = f"https://{config['http_server']['ip_addr']}:{config['http_server']['port']}/rollback?filepath={file_path}"
     body = f"{diff}\n\nApprove: {approve_url}\nRollback: {rollback_url}"
-    print(body)
-    print(type(diff))
     msg.set_content(body)
     msg["Subject"] = f"!Achtung! On server {hostname} has changed config {file_path}."
     msg["From"] = config["email"]["from"]

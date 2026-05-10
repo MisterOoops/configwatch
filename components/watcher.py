@@ -11,12 +11,12 @@ from components.logger import logger
 from components.notifier import send_email
 from components.webhooks import send_webhook
 
-
-def get_files_hash(config_file):
-    with open(config_file, "rb") as file:
-        file_hash = hashlib.file_digest(file, "sha256").hexdigest()
-        return file_hash
-
+def get_files_hash(filepath):
+    h = hashlib.sha256()
+    with open(filepath, "rb") as file:
+        while chunk := file.read(8192):
+            h.update(chunk)
+    return h.hexdigest()
 
 def load_hashes(hash_file):
     hash_file = Path(hash_file)
@@ -34,13 +34,11 @@ def load_hashes(hash_file):
     else:
         return {}
 
-
 def save_hash(hashes, hash_file):
     with open(hash_file, "w") as hash_file:
         json.dump(hashes, hash_file)
         hash_file.flush()
         os.fsync(hash_file.fileno())
-
 
 def watch(config):
     dirs = {}
